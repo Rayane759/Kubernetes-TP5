@@ -5,14 +5,14 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install
 
-COPY requirements.txt .
+COPY python-api/requirements.txt .
 
 # Installation des dépendances Python
 RUN pip install -r requirements.txt
 
 # Copie du code source
-COPY src/ ./src/
+COPY python-api/src/ ./python-api/src/
 
 EXPOSE 8000
 
-ENTRYPOINT ["python", "src/main.py"]
+ENTRYPOINT ["python", "python-api/src/main.py"]
